@@ -109,7 +109,17 @@ export default function Pets() {
 
               <Text style={styles.raca}>{item.raca}</Text>
 
-              <Pressable style={styles.botaoDiario}>
+              <Pressable
+                style={styles.botaoDiario}
+                onPress={() =>
+                  router.push({
+                    pathname: "/pets/diario/[id]",
+                    params: {
+                      id: String(item.id),
+                    },
+                  })
+                }
+              >
                 <Text style={styles.textoBotao}>Acompanhar diário</Text>
               </Pressable>
             </View>
