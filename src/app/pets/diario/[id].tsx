@@ -1,15 +1,16 @@
 import { buscarPet } from "@/database/database";
+import { api } from "@/service/api";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Image,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -23,6 +24,15 @@ type Pet = {
   foto: string | null;
 };
 
+type Atividade = {
+  id: string;
+  petId: number;
+  tipo: string;
+  descricao: string;
+  data: string;
+  horario: string;
+};
+
 export default function DiarioPet() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -31,8 +41,18 @@ export default function DiarioPet() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
+  const [atividades, setAtividades] = useState<Atividade[]>([]);
+  const [carregandoAtividades, setCarregandoAtividades] = useState(true);
+  const [erroAtividades, setErroAtividades] = useState("");
+
+  const dataAtual = new Date().toLocaleDateString("pt-BR");
+
   useEffect(() => {
     async function carregarPet() {
+      setCarregando(true);
+      setErro("");
+      setPet(null);
+
       try {
         const dados = await buscarPet(Number(id));
         setPet(dados);
@@ -46,6 +66,51 @@ export default function DiarioPet() {
 
     carregarPet();
   }, [id]);
+
+  useEffect(() => {
+    async function carregarAtividades() {
+      setCarregandoAtividades(true);
+      setErroAtividades("");
+      setAtividades([]);
+
+      try {
+        const resposta = await api.get<Atividade[]>("/atividades", {
+          params: {
+            petId: Number(id),
+          },
+        });
+
+        const atividadesDoPet = resposta.data.filter(
+          (atividade) => Number(atividade.petId) === Number(id),
+        );
+
+        setAtividades(atividadesDoPet);
+      } catch (error) {
+        console.log(error);
+        setErroAtividades("Não foi possível carregar as atividades.");
+      } finally {
+        setCarregandoAtividades(false);
+      }
+    }
+
+    carregarAtividades();
+  }, [id]);
+
+  const atividadesDoDia = atividades.filter(
+    (atividade) => atividade.data === dataAtual,
+  );
+
+  function obterStatus(tipo: string) {
+    const quantidade = atividadesDoDia.filter(
+      (atividade) => atividade.tipo === tipo,
+    ).length;
+
+    if (quantidade === 0) {
+      return "Sem registros";
+    }
+
+    return quantidade === 1 ? "1 registro" : `${quantidade} registros`;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -86,47 +151,81 @@ export default function DiarioPet() {
 
           <Text style={styles.tituloSecao}>Resumo do dia</Text>
 
-          <Text style={styles.data}>
-            {new Date().toLocaleDateString("pt-BR")}
-          </Text>
+          <Text style={styles.data}>{dataAtual}</Text>
 
-          <View style={styles.resumo}>
-            <View style={styles.atividade}>
-              <Ionicons name="restaurant-outline" size={28} color="#A58BD4" />
-              <Text style={styles.atividadeTitulo}>Alimentação</Text>
-              <Text style={styles.status}>Sem registros</Text>
-            </View>
+          {carregandoAtividades ? (
+            <ActivityIndicator size="large" color="#A58BD4" />
+          ) : erroAtividades ? (
+            <Text style={styles.mensagemErro}>{erroAtividades}</Text>
+          ) : (
+            <>
+              <View style={styles.resumo}>
+                <View style={styles.atividade}>
+                  <Ionicons
+                    name="restaurant-outline"
+                    size={28}
+                    color="#A58BD4"
+                  />
+                  <Text style={styles.atividadeTitulo}>Alimentação</Text>
+                  <Text style={styles.status}>
+                    {obterStatus("Alimentação")}
+                  </Text>
+                </View>
 
-            <View style={styles.atividade}>
-              <Ionicons name="water-outline" size={28} color="#A58BD4" />
-              <Text style={styles.atividadeTitulo}>Hidratação</Text>
-              <Text style={styles.status}>Sem registros</Text>
-            </View>
+                <View style={styles.atividade}>
+                  <Ionicons name="water-outline" size={28} color="#A58BD4" />
+                  <Text style={styles.atividadeTitulo}>Hidratação</Text>
+                  <Text style={styles.status}>{obterStatus("Hidratação")}</Text>
+                </View>
 
-            <View style={styles.atividade}>
-              <Ionicons name="football-outline" size={28} color="#A58BD4" />
-              <Text style={styles.atividadeTitulo}>Brincadeiras</Text>
-              <Text style={styles.status}>Sem registros</Text>
-            </View>
+                <View style={styles.atividade}>
+                  <Ionicons name="football-outline" size={28} color="#A58BD4" />
+                  <Text style={styles.atividadeTitulo}>Brincadeiras</Text>
+                  <Text style={styles.status}>
+                    {obterStatus("Brincadeiras")}
+                  </Text>
+                </View>
 
-            <View style={styles.atividade}>
-              <Ionicons name="moon-outline" size={28} color="#A58BD4" />
-              <Text style={styles.atividadeTitulo}>Descanso</Text>
-              <Text style={styles.status}>Sem registros</Text>
-            </View>
-          </View>
+                <View style={styles.atividade}>
+                  <Ionicons name="moon-outline" size={28} color="#A58BD4" />
+                  <Text style={styles.atividadeTitulo}>Descanso</Text>
+                  <Text style={styles.status}>{obterStatus("Descanso")}</Text>
+                </View>
+              </View>
 
-          <Text style={styles.tituloSecao}>Momentos do dia</Text>
+              <Text style={styles.tituloSecao}>Momentos do dia</Text>
 
-          <View style={styles.momentos}>
-            <Ionicons name="images-outline" size={42} color="#A58BD4" />
+              {atividadesDoDia.length === 0 ? (
+                <View style={styles.momentos}>
+                  <Ionicons name="images-outline" size={42} color="#A58BD4" />
 
-            <Text style={styles.momentosTitulo}>Nenhum momento registrado</Text>
+                  <Text style={styles.momentosTitulo}>
+                    Nenhum momento registrado
+                  </Text>
 
-            <Text style={styles.momentosTexto}>
-              As fotos e atividades do seu pet aparecerão aqui.
-            </Text>
-          </View>
+                  <Text style={styles.momentosTexto}>
+                    As fotos e atividades do seu pet aparecerão aqui.
+                  </Text>
+                </View>
+              ) : (
+                atividadesDoDia.map((atividade) => (
+                  <View key={atividade.id} style={styles.cardMomento}>
+                    <View style={styles.cabecalhoMomento}>
+                      <Text style={styles.tipoMomento}>{atividade.tipo}</Text>
+
+                      <Text style={styles.horarioMomento}>
+                        {atividade.horario}
+                      </Text>
+                    </View>
+
+                    <Text style={styles.descricaoMomento}>
+                      {atividade.descricao}
+                    </Text>
+                  </View>
+                ))
+              )}
+            </>
+          )}
         </ScrollView>
       )}
     </SafeAreaView>
@@ -281,5 +380,39 @@ const styles = StyleSheet.create({
     color: "#8B8295",
     textAlign: "center",
     marginTop: 32,
+  },
+  mensagemErro: {
+    color: "#C75B5B",
+    textAlign: "center",
+    marginVertical: 20,
+    fontSize: 14,
+  },
+  cardMomento: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E5DDF0",
+    borderRadius: 16,
+    padding: 18,
+    marginTop: 12,
+  },
+  cabecalhoMomento: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  tipoMomento: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#9477C1",
+  },
+  horarioMomento: {
+    fontSize: 13,
+    color: "#8B8295",
+  },
+  descricaoMomento: {
+    fontSize: 14,
+    color: "#42384F",
+    lineHeight: 21,
   },
 });
