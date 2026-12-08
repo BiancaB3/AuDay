@@ -1,43 +1,62 @@
+import LogoAuDay from "@/components/LogoAuDay";
 import { Link } from "expo-router";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Cadastro() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Criar conta</Text>
-      <Text style={styles.subtitulo}>Faça parte do AuDay 💜</Text>
+    <SafeAreaView style={styles.container}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.logoContainer}>
+          <LogoAuDay />
+        </View>
 
-      <TextInput style={styles.input} placeholder="Nome completo" />
+        <Text style={styles.titulo}>Criar conta</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="E-mail"
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
+        <Text style={styles.subtitulo}>Faça parte do AuDay 💜</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Telefone"
-        keyboardType="phone-pad"
-      />
+        <TextInput style={styles.input} placeholder="Nome completo" />
 
-      <TextInput style={styles.input} placeholder="Senha" secureTextEntry />
+        <TextInput
+          style={styles.input}
+          placeholder="E-mail"
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Confirmar senha"
-        secureTextEntry
-      />
+        <TextInput
+          style={styles.input}
+          placeholder="Telefone"
+          keyboardType="phone-pad"
+        />
 
-      <Pressable style={styles.botao}>
-        <Text style={styles.textoBotao}>Criar conta</Text>
-      </Pressable>
+        <TextInput style={styles.input} placeholder="Senha" secureTextEntry />
 
-      <Link href="/login" style={styles.link}>
-        Já tenho uma conta
-      </Link>
-    </View>
+        <TextInput
+          style={styles.input}
+          placeholder="Confirmar senha"
+          secureTextEntry
+        />
+
+        <Pressable style={styles.botao}>
+          <Text style={styles.textoBotao}>Criar conta</Text>
+        </Pressable>
+
+        <Link href="/login" style={styles.link}>
+          Já tenho uma conta
+        </Link>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -45,46 +64,55 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FFFCFA",
+  },
+  content: {
+    flexGrow: 1,
     justifyContent: "center",
-    padding: 24,
+    paddingHorizontal: 32,
+    paddingVertical: 24,
+  },
+  logoContainer: {
+    alignItems: "center",
+    marginBottom: 16,
   },
   titulo: {
-    fontSize: 30,
-    fontWeight: "bold",
+    fontSize: 24,
+    fontWeight: "700",
     color: "#A58BD4",
     textAlign: "center",
+    marginBottom: 12,
   },
   subtitulo: {
-    fontSize: 16,
+    fontSize: 15,
     color: "#8B8295",
     textAlign: "center",
-    marginBottom: 32,
+    marginBottom: 28,
   },
   input: {
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: "#E5DDF0",
     borderRadius: 12,
-    padding: 14,
-    marginBottom: 14,
+    padding: 15,
+    marginBottom: 16,
     fontSize: 15,
   },
   botao: {
     backgroundColor: "#A58BD4",
-    borderRadius: 12,
-    padding: 16,
+    borderRadius: 30,
+    paddingVertical: 18,
     alignItems: "center",
-    marginTop: 10,
   },
   textoBotao: {
     color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "bold",
+    fontSize: 17,
+    fontWeight: "600",
   },
   link: {
-    color: "#A58BD4",
+    color: "#8C70C1",
     textAlign: "center",
     marginTop: 24,
     fontSize: 14,
+    textDecorationLine: "underline",
   },
 });

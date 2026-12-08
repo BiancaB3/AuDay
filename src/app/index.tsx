@@ -1,17 +1,16 @@
-import { router } from "expo-router";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import LogoAuDay from "@/components/LogoAuDay";
+import { useRouter } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <View style={styles.logoContainer}>
-          <Image
-            source={require("../../assets/images/AuDay.png")}
-            style={styles.logoImage}
-            resizeMode="contain"
-          />
+          <LogoAuDay />
 
           <Text style={styles.logoText}>AuDay</Text>
 
@@ -60,10 +59,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     width: "100%",
-  },
-  logoImage: {
-    width: 290,
-    height: 210,
   },
   logoText: {
     fontSize: 56,
