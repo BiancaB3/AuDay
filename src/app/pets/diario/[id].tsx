@@ -84,16 +84,6 @@ export default function DiarioPet() {
             </View>
           </View>
 
-          <View style={styles.banner}>
-            <Text style={styles.bannerTitulo}>
-              O dia dele, pertinho de você. 💜
-            </Text>
-
-            <Text style={styles.bannerTexto}>
-              Acompanhe os cuidados e os melhores momentos do seu pet.
-            </Text>
-          </View>
-
           <Text style={styles.tituloSecao}>Resumo do dia</Text>
 
           <Text style={styles.data}>
