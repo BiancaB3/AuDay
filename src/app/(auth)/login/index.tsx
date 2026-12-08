@@ -1,16 +1,35 @@
-import { router } from "expo-router";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useRouter } from "expo-router";
+import {
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function LoginScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.titulo}>Bem-vindo de volta! 💜</Text>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.logoContainer}>
+          <Image
+            source={require("../../../../assets/images/AuDay.png")}
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
 
-        <Text style={styles.subtitulo}>
-          Entre na sua conta para acompanhar o dia do seu pet.
-        </Text>
+          <Text style={styles.logoText}>AuDay</Text>
+
+          <Text style={styles.slogan}>O dia dele, pertinho de você.</Text>
+        </View>
 
         <View style={styles.formulario}>
           <TextInput
@@ -34,14 +53,14 @@ export default function LoginScreen() {
           </Pressable>
 
           <View style={styles.cadastroContainer}>
-            <Text style={styles.textoCadastro}>Ainda não tem uma conta? </Text>
+            <Text style={styles.textoCadastro}>Ainda não tem uma conta?</Text>
 
             <Pressable onPress={() => router.push("/cadastro")}>
               <Text style={styles.link}>Criar conta</Text>
             </Pressable>
           </View>
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -52,23 +71,37 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFCFA",
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: "center",
-    paddingHorizontal: 28,
+    paddingHorizontal: 32,
+    paddingVertical: 24,
   },
-  titulo: {
-    fontSize: 28,
+  logoContainer: {
+    alignItems: "center",
+    marginBottom: 32,
+  },
+  logoImage: {
+    width: 220,
+    height: 160,
+  },
+  logoText: {
+    fontSize: 44,
     fontWeight: "800",
     color: "#A58BD4",
-    textAlign: "center",
-    marginBottom: 12,
+    letterSpacing: 1,
   },
-  subtitulo: {
-    fontSize: 15,
+  slogan: {
+    marginTop: 8,
+    fontSize: 14,
     color: "#8B8295",
     textAlign: "center",
-    lineHeight: 22,
-    marginBottom: 36,
+  },
+  titulo: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#A58BD4",
+    textAlign: "center",
+    marginBottom: 24,
   },
   formulario: {
     width: "100%",
@@ -94,7 +127,7 @@ const styles = StyleSheet.create({
   botao: {
     backgroundColor: "#A58BD4",
     borderRadius: 30,
-    paddingVertical: 17,
+    paddingVertical: 18,
     alignItems: "center",
   },
   textoBotao: {
@@ -103,10 +136,9 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   cadastroContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    flexWrap: "wrap",
-    marginTop: 28,
+    alignItems: "center",
+    gap: 8,
+    marginTop: 24,
   },
   textoCadastro: {
     color: "#8B8295",
