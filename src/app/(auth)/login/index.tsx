@@ -44,7 +44,7 @@ export default function LoginScreen() {
             <Text style={styles.link}>Esqueci minha senha</Text>
           </Pressable>
 
-          <Pressable style={styles.botao}>
+          <Pressable style={styles.botao} onPress={() => router.push("/pets")}>
             <Text style={styles.textoBotao}>Entrar</Text>
           </Pressable>
 
