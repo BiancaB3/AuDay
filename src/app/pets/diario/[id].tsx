@@ -1,3 +1,4 @@
+import FormularioAtividade from "@/components/FormularioAtividade";
 import { buscarPet } from "@/database/database";
 import { api } from "@/service/api";
 import { Ionicons } from "@expo/vector-icons";
@@ -44,6 +45,9 @@ export default function DiarioPet() {
   const [atividades, setAtividades] = useState<Atividade[]>([]);
   const [carregandoAtividades, setCarregandoAtividades] = useState(true);
   const [erroAtividades, setErroAtividades] = useState("");
+
+  const [abrirModal, setAbrirModal] = useState(false);
+  const [atualizarAtividades, setAtualizarAtividades] = useState(0);
 
   const dataAtual = new Date().toLocaleDateString("pt-BR");
 
@@ -94,7 +98,7 @@ export default function DiarioPet() {
     }
 
     carregarAtividades();
-  }, [id]);
+  }, [id, atualizarAtividades]);
 
   const atividadesDoDia = atividades.filter(
     (atividade) => atividade.data === dataAtual,
@@ -166,7 +170,9 @@ export default function DiarioPet() {
                     size={28}
                     color="#A58BD4"
                   />
+
                   <Text style={styles.atividadeTitulo}>Alimentação</Text>
+
                   <Text style={styles.status}>
                     {obterStatus("Alimentação")}
                   </Text>
@@ -174,13 +180,17 @@ export default function DiarioPet() {
 
                 <View style={styles.atividade}>
                   <Ionicons name="water-outline" size={28} color="#A58BD4" />
+
                   <Text style={styles.atividadeTitulo}>Hidratação</Text>
+
                   <Text style={styles.status}>{obterStatus("Hidratação")}</Text>
                 </View>
 
                 <View style={styles.atividade}>
                   <Ionicons name="football-outline" size={28} color="#A58BD4" />
+
                   <Text style={styles.atividadeTitulo}>Brincadeiras</Text>
+
                   <Text style={styles.status}>
                     {obterStatus("Brincadeiras")}
                   </Text>
@@ -188,7 +198,9 @@ export default function DiarioPet() {
 
                 <View style={styles.atividade}>
                   <Ionicons name="moon-outline" size={28} color="#A58BD4" />
+
                   <Text style={styles.atividadeTitulo}>Descanso</Text>
+
                   <Text style={styles.status}>{obterStatus("Descanso")}</Text>
                 </View>
               </View>
@@ -226,6 +238,22 @@ export default function DiarioPet() {
               )}
             </>
           )}
+
+          <Pressable
+            style={styles.botaoRegistrar}
+            onPress={() => setAbrirModal(true)}
+          >
+            <Ionicons name="add-circle-outline" size={22} color="#FFFFFF" />
+
+            <Text style={styles.botaoRegistrarTexto}>Registrar atividade</Text>
+          </Pressable>
+
+          <FormularioAtividade
+            petId={pet.id}
+            visivel={abrirModal}
+            fechar={() => setAbrirModal(false)}
+            aoSalvar={() => setAtualizarAtividades((valor) => valor + 1)}
+          />
         </ScrollView>
       )}
     </SafeAreaView>
@@ -414,5 +442,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#42384F",
     lineHeight: 21,
+  },
+  botaoRegistrar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#A58BD4",
+    borderRadius: 14,
+    padding: 16,
+    gap: 8,
+    marginTop: 24,
+  },
+  botaoRegistrarTexto: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "700",
   },
 });
