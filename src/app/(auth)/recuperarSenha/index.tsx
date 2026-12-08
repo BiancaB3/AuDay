@@ -1,6 +1,6 @@
+import LogoAuDay from "@/components/LogoAuDay";
 import { Link } from "expo-router";
 import {
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -18,11 +18,7 @@ export default function RecuperarSenha() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.logoContainer}>
-          <Image
-            source={require("../../../../assets/images/AuDay.png")}
-            style={styles.logoImage}
-            resizeMode="contain"
-          />
+          <LogoAuDay />
         </View>
 
         <Text style={styles.titulo}>Esqueceu sua senha?</Text>
@@ -64,22 +60,6 @@ const styles = StyleSheet.create({
   logoContainer: {
     alignItems: "center",
     marginBottom: 32,
-  },
-  logoImage: {
-    width: 220,
-    height: 160,
-  },
-  logoText: {
-    fontSize: 44,
-    fontWeight: "800",
-    color: "#A58BD4",
-    letterSpacing: 1,
-  },
-  slogan: {
-    marginTop: 8,
-    fontSize: 14,
-    color: "#8B8295",
-    textAlign: "center",
   },
   titulo: {
     fontSize: 24,
